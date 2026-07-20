@@ -4,6 +4,8 @@ A Claude Code skill that does the first pass on your customer support inbox: rea
 
 It never sends anything. Drafts only, always.
 
+Extracted from the production skill we run every morning at 6am on our own support inbox at [SiteSpeak](https://sitespeak.ai).
+
 Read the full write-up: [Automate first-pass customer support with Claude Code and MCP](https://sitespeak.ai/blog/automate-customer-support-mcp)
 
 ## How it works
@@ -47,15 +49,22 @@ The first keeps confident nonsense out of customer email. The second means the o
 - Optional: an error tracker MCP server for the investigation step
 - A scheduler: launchd (macOS) or cron (Linux). Examples in [`examples/`](examples/)
 
-## Install
+## Quick start (SiteSpeak)
 
-1. Copy `SKILL.md` into `~/.claude/skills/support-inbox-agent/SKILL.md`
-2. Fill in the placeholders at the top (chatbot/inbox id, email account, docs URL, repo paths)
-3. Connect your MCP servers in Claude Code
-4. Test manually: `claude -p "/support-inbox-agent"`
-5. Schedule it: see `examples/run.sh` and `examples/launchd.plist`
+The example tool names in `SKILL.md` are the SiteSpeak MCP's real names, so this path needs no adaptation:
 
-Start with triage only (delete the drafting steps) and read a week of output before you let it draft. Keep sending manual forever.
+1. In Claude Code: `/plugin marketplace add sitespeakai/sitespeak-claude-plugin`
+2. Then: `/plugin install sitespeak-chatbot-manager@sitespeak-plugins` and authenticate with your API token
+3. Copy `SKILL.md` into `~/.claude/skills/support-inbox-agent/SKILL.md` and fill in the placeholders at the top (your chatbot id is in the dashboard URL)
+4. Connect your email client's MCP server, and optionally your error tracker's
+5. Test manually: `claude -p "/support-inbox-agent"`
+6. Schedule it: see [`examples/run.sh`](examples/run.sh) and [`examples/launchd.plist`](examples/launchd.plist)
+
+## Using another support tool
+
+Any support MCP works if it can list threads, read a conversation, get the visitor's email, and archive a thread. Copy `SKILL.md` as above, then swap the example tool names for your vendor's equivalents and fill in the same placeholders.
+
+Either way: start with triage only (delete the drafting steps) and read a week of output before you let it draft. Keep sending manual forever.
 
 ## State
 
